@@ -8,6 +8,7 @@ import { Check, Copy, LucideIcon, Tag, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from './button';
+import { DaoDaoIcon } from './daodao-icon';
 import { Input } from './input';
 import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip';
 
@@ -152,10 +153,17 @@ export function AddressLink({
               onClick={(e) => e.stopPropagation()}
             >
               {displayText}
-              {contractInfo.data.value?.label && (
-                <span className="text-primary ml-1.5 text-xs font-normal px-1.5 py-0.5 rounded-md bg-primary/10 border border-primary/20">
-                  {contractInfo.data.value.label}
+              {contractInfo.data.value?.daoName ? (
+                <span className="inline-flex items-center gap-1 align-middle font-sans text-violet-700 dark:text-violet-300 ml-1.5 text-xs font-normal px-1.5 py-0.5 rounded-md bg-violet-500/10 border border-violet-500/30">
+                  <DaoDaoIcon className="size-3 shrink-0" />
+                  {contractInfo.data.value.daoName}
                 </span>
+              ) : (
+                contractInfo.data.value?.label && (
+                  <span className="text-primary ml-1.5 text-xs font-normal px-1.5 py-0.5 rounded-md bg-primary/10 border border-primary/20">
+                    {contractInfo.data.value.label}
+                  </span>
+                )
               )}
               {tag && <span className="text-muted-foreground">({tag})</span>}
             </a>
