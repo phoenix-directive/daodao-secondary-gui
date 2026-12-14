@@ -1,6 +1,7 @@
 import { UserCog } from 'lucide-react';
 import { ActionType } from '../../action-registry';
 import { WasmUpdateAdminForm } from './WasmUpdateAdminForm';
+import { WasmUpdateAdminView } from './WasmUpdateAdminView';
 
 // Type definition for Wasm Update Admin message
 export type WasmUpdateAdminMsg = {
@@ -24,6 +25,7 @@ export const WasmUpdateAdminActionType: ActionType<WasmUpdateAdminMsg> = {
   icon: UserCog,
   guard: isWasmUpdateAdmin,
   getTitle: () => 'Update Contract Admin',
-  expandable: false,
+  expandable: true,
   FormEditor: WasmUpdateAdminForm,
+  ViewComponent: WasmUpdateAdminView,
 };
